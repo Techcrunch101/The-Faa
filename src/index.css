@@ -1,0 +1,73 @@
+@import 'leaflet/dist/leaflet.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-ink antialiased; font-size: 1.0625rem; line-height: 1.65; }
+  h1, h2, h3 { @apply text-navy-900 tracking-tight; line-height: 1.12; }
+  :focus-visible { outline: 3px solid #3E9B2A; outline-offset: 2px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .container-page { @apply mx-auto w-full max-w-page px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .eyebrow { @apply text-sm font-semibold uppercase tracking-[0.14em] text-leaf-600; }
+  .h1 { @apply text-4xl font-extrabold sm:text-5xl lg:text-6xl; }
+  .h2 { @apply text-3xl font-extrabold sm:text-4xl; }
+  .lead { @apply text-lg text-ink-soft sm:text-xl; }
+
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-leaf-600 text-white hover:bg-leaf-700 active:bg-leaf-700; }
+  .btn-navy { @apply btn bg-navy-900 text-white hover:bg-navy-800; }
+  .btn-outline { @apply btn border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white; }
+  .btn-outline-light { @apply btn border-2 border-white/70 text-white hover:bg-white hover:text-navy-900; }
+  .btn-secondary { @apply btn border-2 border-navy-900 text-navy-900 hover:bg-navy-900 hover:text-white; }
+  .btn-link { @apply inline-flex items-center gap-1 font-semibold text-leaf-700 underline underline-offset-4 hover:text-leaf-600; }
+  .btn-ghost { @apply btn !px-3 text-navy-900 hover:bg-navy-50; }
+  .link-arrow { @apply inline-flex items-center gap-1.5 font-semibold text-leaf-700 transition hover:gap-2.5 hover:text-leaf-600; }
+
+  .label { @apply mb-1.5 block text-base font-semibold text-navy-900; }
+  .hint { @apply mb-2 block text-sm text-ink-mute; }
+  .input { @apply min-h-[48px] w-full rounded-xl border border-[#C9D2E0] bg-white px-4 py-3 text-base text-ink placeholder:text-ink-mute/70 transition focus:border-leaf-600 focus:outline-none focus:ring-4 focus:ring-leaf-100; }
+  .input[aria-invalid='true'] { @apply border-red-600 ring-4 ring-red-50; }
+  .choice { @apply flex min-h-[48px] cursor-pointer items-center gap-3 rounded-xl border border-[#C9D2E0] bg-white px-4 py-3 text-base transition hover:border-leaf-600 has-[:checked]:border-leaf-600 has-[:checked]:bg-leaf-50; }
+  .choice input { @apply h-5 w-5 shrink-0 accent-[#2A8A2F]; }
+}
+
+.faa-tip { font-weight: 700; color: #0A1F44; border: 0; border-radius: 8px; box-shadow: 0 4px 14px rgba(10,31,68,.18); padding: 6px 10px; }
+.leaflet-container { font-family: inherit; }
+.leaflet-container path.leaflet-interactive { outline: none; }
+
+/* ---------- Motion and 3D (all switched off for prefers-reduced-motion) ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+.reveal-in { opacity: 1; transform: none; }
+
+.tilt { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease; will-change: transform; }
+
+.scene { position: relative; display: flex; align-items: flex-end; gap: 26px; transform: rotateX(-14deg) rotateY(-30deg); animation: sway 9s ease-in-out infinite alternate; }
+.bar { position: relative; width: 38px; transform-style: preserve-3d; transform-origin: bottom; animation: grow 3.2s cubic-bezier(.3,.7,.2,1) infinite alternate; }
+.bar .face { position: absolute; display: block; }
+.bar .front { inset: 0; background: linear-gradient(#6DB33F, #2E7D32); }
+.bar .side { top: 0; bottom: 0; right: -19px; width: 38px; background: #1F5E27; transform: rotateY(90deg); }
+.bar .top { left: 0; right: 0; top: -19px; height: 38px; background: #A5D76E; transform: rotateX(90deg); }
+.swoosh { position: absolute; inset: 14% 4% auto 4%; width: 92%; opacity: .95; filter: drop-shadow(0 0 10px rgba(123,192,67,.7)); stroke-dasharray: 420; animation: draw 4.5s ease-in-out infinite; }
+.scene-glow { position: absolute; inset: auto -20% -30% -20%; height: 70%; background: radial-gradient(closest-side, rgba(109,179,63,.35), transparent); }
+.orb { position: absolute; border-radius: 9999px; background: rgba(165,215,110,.55); filter: blur(1px); animation: float 6s ease-in-out infinite; }
+.orb-a { width: 14px; height: 14px; left: 12%; top: 22%; }
+.orb-b { width: 9px; height: 9px; right: 14%; top: 48%; animation-delay: -3s; }
+
+@keyframes grow { from { transform: scaleY(.28); } to { transform: scaleY(1); } }
+@keyframes sway { from { transform: rotateX(-14deg) rotateY(-38deg); } to { transform: rotateX(-14deg) rotateY(-18deg); } }
+@keyframes draw { 0% { stroke-dashoffset: 420; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .tilt { transform: none; }
+  .scene, .bar, .swoosh, .orb { animation: none; }
+  .bar { transform: none; }
+  .swoosh { stroke-dashoffset: 0; }
+}
